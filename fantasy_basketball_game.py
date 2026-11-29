@@ -4,7 +4,7 @@ from datetime import datetime
 
 # Fetch team data (school names and wins)
 def fetch_teams_and_wins():
-    url = "https://www.sports-reference.com/cbb/seasons/men/2026-school-stats.html"
+    url = "https://www.sports-reference.com/cbb/seasons/men/2027-school-stats.html"
     response = requests.get(url)
 
     if response.status_code != 200:
@@ -39,28 +39,7 @@ def generate_html_output(owner_teams, owner_totals):
 
     place_labels = {0: "1st", 1: "2nd", 2: "3rd"}
 
-    # NEW OWNER NAME MAPPING (19 owners, Option C)
-    owner_names = {
-        "Owner 1": "Dollar General",
-        "Owner 2": "E-3",
-        "Owner 3": "MT Beers",
-        "Owner 4": "Mark Bears",
-        "Owner 5": "Rick-Dan",
-        "Owner 6": "Leonard",
-        "Owner 7": "John H",
-        "Owner 8": "JJ Stevens",
-        "Owner 9": "Mark-Brandon",
-        "Owner 10": "Collin-Ty",
-        "Owner 11": "Jody",
-        "Owner 12": "Mruz",
-        "Owner 13": "Leb1",
-        "Owner 14": "Leb2",
-        "Owner 15": "Ody",
-        "Owner 16": "Nemo",
-        "Owner 17": "Worthy",
-        "Owner 18": "Booty Posse",
-        "Owner 19": "JD",
-    }
+    owner_names = {owner: OWNER_NAMES.get(owner, owner) for owner in owner_teams}
 
     team_values = []
     low_cost_teams = []
@@ -230,281 +209,299 @@ def generate_html_output(owner_teams, owner_totals):
     print("Results have been saved to 'index.html'.")
 
 
+OWNER_NAMES = {
+    "Owner 1": "Dan + Rick",
+    "Owner 2": "JJ Stevens",
+    "Owner 3": "Griffin Hawk",
+    "Owner 4": "Collin + ty",
+    "Owner 5": "E-3",
+    "Owner 6": "M- Bears",
+    "Owner 7": "MT Beers",
+    "Owner 8": "Worthy",
+    "Owner 9": "Leonard",
+    "Owner 10": "Leb 1",
+    "Owner 11": "Leb 2",
+    "Owner 12": "Team Jody",
+    "Owner 13": "Mark-Brandon",
+    "Owner 14": "JD",
+    "Owner 15": "John H",
+    "Owner 16": "Doug P",
+    "Owner 17": "Bryan F Zoom",
+    "Owner 18": "Chad Zoom",
+    "Owner 19": "Larry Mruz",
+    "Owner 20": "Booty Posse",
+    "Owner 21": "Ody",
+}
+
+# Each pick is (display name, price, Sports-Reference name, optional alternate names).
+DRAFT_PICKS = {
+    "Owner 1": [
+        ('Missouri', 5.5, 'Missouri'),
+        ('Tennessee', 9.0, 'Tennessee'),
+        ('BYU', 8.5, 'Brigham Young', 'BYU'),
+        ('Georgetown', 5.0, 'Georgetown'),
+        ('UAB', 1.0, 'UAB'),
+        ('San Francisco', 0.25, 'San Francisco'),
+        ('UC San Diego', 2.5, 'UC San Diego'),
+        ('Miami (OH)', 11.5, 'Miami (OH)'),
+        ('Arkansas State', 5.0, 'Arkansas State'),
+        ('Purdue', 1.0, 'Purdue'),
+    ],
+    "Owner 2": [
+        ('Texas', 11.5, 'Texas'),
+        ('Notre Dame', 6.5, 'Notre Dame'),
+        ('San Diego State', 5.0, 'San Diego State'),
+        ('Davidson', 3.0, 'Davidson'),
+        ('Charlotte', 4.0, 'Charlotte'),
+        ('Cal State Fullerton', 1.5, 'Cal State Fullerton'),
+        ('Old Dominion', 6.5, 'Old Dominion'),
+        ('Queens (NC)', 3.5, 'Queens (NC)', 'Queens', 'Queens University'),
+        ('Iowa', 5.5, 'Iowa'),
+        ('Villanova', 3.0, 'Villanova'),
+    ],
+    "Owner 3": [
+        ('Alabama', 8.0, 'Alabama'),
+        ('Iowa State', 8.5, 'Iowa State'),
+        ('Seton Hall', 4.0, 'Seton Hall'),
+        ('NC State', 6.5, 'NC State', 'North Carolina State'),
+        ('Texas State', 7.0, 'Texas State'),
+        ('UTEP', 1.0, 'UTEP'),
+        ('Ohio', 3.5, 'Ohio'),
+        ('Marshall', 1.0, 'Marshall'),
+        ('East Tennessee State', 4.5, 'East Tennessee State'),
+        ('UT Arlington', 6.0, 'UT Arlington'),
+    ],
+    "Owner 4": [
+        ('Auburn', 2.5, 'Auburn'),
+        ('LSU', 6.5, 'Louisiana State', 'LSU'),
+        ('Rhode Island', 3.5, 'Rhode Island'),
+        ('Stony Brook', 1.5, 'Stony Brook'),
+        ('Lamar', 4.5, 'Lamar'),
+        ('Fairfield', 1.5, 'Fairfield'),
+        ('Indiana', 8.5, 'Indiana'),
+        ('Baylor', 7.5, 'Baylor'),
+        ('Marquette', 6.5, 'Marquette'),
+        ('Florida State', 6.5, 'Florida State'),
+    ],
+    "Owner 5": [
+        ('Oklahoma', 0.25, 'Oklahoma'),
+        ('USC', 10.0, 'Southern California', 'USC'),
+        ('Drake', 1.0, 'Drake'),
+        ('Towson', 0.25, 'Towson'),
+        ('Appalachian State', 0.5, 'Appalachian State'),
+        ('Michigan', 3.0, 'Michigan'),
+        ('Cincinnati', 7.5, 'Cincinnati'),
+        ('Miami (FL)', 8.0, 'Miami (FL)'),
+        ('Virginia', 15.0, 'Virginia'),
+        ('Fordham', 4.5, 'Fordham'),
+    ],
+    "Owner 6": [
+        ('Minnesota', 8.0, 'Minnesota'),
+        ('West Virginia', 7.0, 'West Virginia'),
+        ('St. Bonaventure', 5.0, 'St. Bonaventure'),
+        ('Illinois State', 5.0, 'Illinois State'),
+        ('Florida Atlantic', 2.0, 'Florida Atlantic'),
+        ('Pacific', 3.0, 'Pacific'),
+        ('Montana St', 7.0, 'Montana St'),
+        ('Portland State', 2.0, 'Portland State'),
+        ('Tennessee Tech', 8.0, 'Tennessee Tech'),
+        ('UT Rio Grande Valley', 0.25, 'UT Rio Grande Valley', 'Texas-Rio Grande Valley', 'UTRGV'),
+    ],
+    "Owner 7": [
+        ('TCU', 7.0, 'TCU'),
+        ('Texas Tech', 10.0, 'Texas Tech'),
+        ('Wake Forest', 2.0, 'Wake Forest'),
+        ('Nevada', 8.0, 'Nevada'),
+        ('North Texas', 4.0, 'North Texas'),
+        ('UC Irvine', 6.0, 'UC Irvine'),
+        ('Kennesaw State', 4.0, 'Kennesaw State'),
+        ('William & Mary', 2.5, 'William & Mary'),
+        ('Northern Kentucky', 0.25, 'Northern Kentucky'),
+        ('St. Thomas (MN)', 6.0, 'St. Thomas', 'St. Thomas (MN)'),
+    ],
+    "Owner 8": [
+        ('Houston', 18.0, 'Houston'),
+        ('Creighton', 8.0, 'Creighton'),
+        ('Wichita State', 10.0, 'Wichita State'),
+        ('Penn', 1.0, 'Penn'),
+        ('Utah Valley', 7.0, 'Utah Valley'),
+        ('Sam Houston State', 4.0, 'Sam Houston State', 'Sam Houston'),
+        ('Green Bay', 0.25, 'Green Bay'),
+        ('Nebraska Omaha', 0.25, 'Omaha', 'Nebraska Omaha'),
+        ('Little Rock', 0.5, 'Little Rock', 'Arkansas-Little Rock'),
+        ('Florida Gulf Coast', 1.0, 'Florida Gulf Coast'),
+    ],
+    "Owner 9": [
+        ('Florida', 17.0, 'Florida'),
+        ('Illinois', 18.0, 'Illinois'),
+        ('Ohio State', 6.5, 'Ohio State'),
+        ('Butler', 3.0, 'Butler'),
+        ('Clemson', 1.0, 'Clemson'),
+        ('Duquesne', 1.5, 'Duquesne'),
+        ('Northern Iowa', 0.25, 'Northern Iowa'),
+        ('Yale', 0.5, 'Yale'),
+        ('Massachusetts', 0.75, 'Massachusetts', 'UMass'),
+        ('Weber State', 1.5, 'Weber State'),
+    ],
+    "Owner 10": [
+        ('Maryland', 1.5, 'Maryland'),
+        ('Nebraska', 12.0, 'Nebraska'),
+        ('Colorado State', 0.25, 'Colorado State'),
+        ('Dayton', 3.0, 'Dayton'),
+        ('Saint Louis', 9.5, 'Saint Louis', 'St. Louis'),
+        ('Valparaiso', 2.5, 'Valparaiso'),
+        ('Santa Clara', 8.0, 'Santa Clara'),
+        ('Akron', 10.0, 'Akron'),
+        ('Ball State', 0.25, 'Ball State'),
+        ('Toledo', 0.25, 'Toledo'),
+    ],
+    "Owner 11": [
+        ('Oregon', 0.75, 'Oregon'),
+        ('California', 0.25, 'California'),
+        ('North Carolina', 5.0, 'North Carolina'),
+        ('VCU', 9.5, 'Virginia Commonwealth', 'VCU'),
+        ('New Mexico', 7.5, 'New Mexico'),
+        ('South Florida', 3.5, 'South Florida'),
+        ('Eastern Michigan', 1.0, 'Eastern Michigan'),
+        ('UNC Wilmington', 11.5, 'UNC Wilmington', 'North Carolina-Wilmington'),
+        ('Eastern Washington', 1.5, 'Eastern Washington'),
+        ('McNeese State', 9.5, 'McNeese State'),
+    ],
+    "Owner 12": [
+        ('Kansas', 16.0, 'Kansas'),
+        ('George Mason', 5.0, 'George Mason'),
+        ('Richmond', 0.25, 'Richmond'),
+        ('Murray State', 12.0, 'Murray State'),
+        ('South Alabama', 0.25, 'South Alabama'),
+        ('Wright State', 10.0, 'Wright State'),
+        ('Austin Peay', 0.25, 'Austin Peay'),
+        ('Boston University', 4.0, 'Boston University'),
+        ('Central Connecticut State', 0.25, 'Central Connecticut State'),
+        ('Alabama A&M', 2.0, 'Alabama A&M'),
+    ],
+    "Owner 13": [
+        ('Georgia', 5.5, 'Georgia'),
+        ('Texas A&M', 7.5, 'Texas A&M'),
+        ('Wisconsin', 0.25, 'Wisconsin'),
+        ('Arizona State', 5.5, 'Arizona State'),
+        ('Xavier', 5.5, 'Xavier'),
+        ('Duke', 12.5, 'Duke'),
+        ('Pittsburgh', 6.5, 'Pittsburgh'),
+        ('Columbia', 4.0, 'Columbia'),
+        ('Louisiana Tech', 1.0, 'Louisiana Tech'),
+        ('Longwood', 1.75, 'Longwood'),
+    ],
+    "Owner 14": [
+        ('Memphis', 8.0, 'Memphis'),
+        ('San Diego', 3.5, 'San Diego'),
+        ('UC Santa Barbara', 11.5, 'UC Santa Barbara'),
+        ('Houston Christian', 2.0, 'Houston Christian'),
+        ('Northern Illinois', 2.5, 'Northern Illinois'),
+        ('Central Arkansas', 6.5, 'Central Arkansas'),
+        ('American', 5.5, 'American'),
+        ('Lehigh', 0.5, 'Lehigh'),
+        ('Siena', 6.0, 'Siena'),
+        ('Vermont', 4.0, 'Vermont'),
+    ],
+    "Owner 15": [
+        ('South Carolina', 1.0, 'South Carolina'),
+        ('Connecticut', 13.5, 'Connecticut'),
+        ('George Washington', 5.0, 'George Washington'),
+        ('Illinois-Chicago', 5.0, 'Illinois-Chicago', 'UIC', 'Illinois Chicago'),
+        ('Tulsa', 4.0, 'Tulsa'),
+        ('Troy', 0.25, 'Troy'),
+        ('High Point', 15.0, 'High Point'),
+        ('North Dakota State', 0.25, 'North Dakota State'),
+        ('Merrimack', 0.25, 'Merrimack'),
+        ('Howard', 5.0, 'Howard'),
+    ],
+    "Owner 16": [
+        ('Arkansas', 5.5, 'Arkansas'),
+        ('Colorado', 1.5, 'Colorado'),
+        ('UCF', 1.0, 'UCF'),
+        ('Providence', 4.5, 'Providence'),
+        ('Gonzaga', 15.5, 'Gonzaga'),
+        ("St. Joseph's", 2.0, "Saint Joseph's", "St. Joseph's"),
+        ('Western Kentucky', 8.0, 'Western Kentucky'),
+        ('Hofstra', 1.5, 'Hofstra'),
+        ('Furman', 10.0, 'Furman'),
+        ('Lipscomb', 0.25, 'Lipscomb'),
+    ],
+    "Owner 17": [
+        ('Vanderbilt', 12.0, 'Vanderbilt'),
+        ('Rutgers', 2.0, 'Rutgers'),
+        ('DePaul', 6.5, 'DePaul'),
+        ('SMU', 6.5, 'Southern Methodist', 'SMU'),
+        ('Florida International', 1.0, 'Florida International'),
+        ('Middle Tennessee', 1.0, 'Middle Tennessee'),
+        ('Western Michigan', 5.0, 'Western Michigan'),
+        ('College of Charleston', 7.5, 'College of Charleston', 'Charleston'),
+        ('Tennessee Martin', 4.5, 'Tennessee-Martin', 'Tennessee Martin'),
+        ('Charlotte', 4.0, 'Charlotte'),
+    ],
+    "Owner 18": [
+        ('Michigan State', 10.0, 'Michigan State'),
+        ('Arizona', 10.0, 'Arizona'),
+        ('Virginia Tech', 7.0, 'Virginia Tech'),
+        ('Pepperdine', 2.0, 'Pepperdine'),
+        ('Seattle', 4.0, 'Seattle', 'Seattle University'),
+        ('Liberty', 5.5, 'Liberty'),
+        ('Chattanooga', 1.0, 'Chattanooga'),
+        ('Samford', 0.5, 'Samford'),
+        ('Colgate', 3.0, 'Colgate'),
+        ('UMass Lowell', 6.0, 'UMass Lowell', 'Massachusetts-Lowell', 'Massachusetts Lowell'),
+    ],
+    "Owner 19": [
+        ('Louisville', 6.0, 'Louisville'),
+        ('Oklahoma State', 7.5, 'Oklahoma State'),
+        ('Grand Canyon', 12.0, 'Grand Canyon'),
+        ('James Madison', 10.0, 'James Madison'),
+        ('Stephen F. Austin', 8.0, 'Stephen F. Austin'),
+        ('Purdue Fort Wayne', 0.25, 'Purdue Fort Wayne'),
+        ('Kansas City', 0.25, 'Kansas City', 'Missouri-Kansas City', 'UMKC'),
+        ('Tarleton State', 1.5, 'Tarleton State'),
+        ('Bethune-Cookman', 0.25, 'Bethune-Cookman', 'Bethune–Cookman'),
+        ('Grambling', 0.25, 'Grambling', 'Grambling State'),
+    ],
+    "Owner 20": [
+        ('Mississippi', 7.0, 'Mississippi'),
+        ('UCLA', 12.5, 'UCLA'),
+        ('Boston College', 3.0, 'Boston College'),
+        ('UNLV', 4.5, 'Nevada-Las Vegas', 'UNLV'),
+        ('Belmont', 3.0, 'Belmont'),
+        ("Saint Mary's", 10.5, "Saint Mary's"),
+        ('Princeton', 0.5, 'Princeton'),
+        ('Montana', 0.25, 'Montana'),
+        ('South Dakota State', 6.5, 'South Dakota State'),
+        ('Tennessee State', 2.25, 'Tennessee State'),
+    ],
+    "Owner 21": [
+        ('Kentucky', 2.0, 'Kentucky'),
+        ('Mississippi State', 0.5, 'Mississippi State'),
+        ("St. John's (NY)", 13.0, "St. John's (NY)"),
+        ('Stanford', 0.75, 'Stanford'),
+        ('Syracuse', 4.0, 'Syracuse'),
+        ('Boise State', 2.5, 'Boise State'),
+        ('Oregon State', 8.5, 'Oregon State'),
+        ('Utah State', 12.5, 'Utah State'),
+        ('Wyoming', 6.0, 'Wyoming'),
+        ('Iona', 0.25, 'Iona'),
+    ],
+}
+
+
 def run_fantasy_basketball_game():
     teams_and_wins = fetch_teams_and_wins()
-
-    # ============================
-    # 🔥 NEW HARD-CODED TEAMS (ALL 19 OWNERS)
-    # ============================
-
-    owner_teams = {
-
-        # Owner 1 — Dollar General
-        "Owner 1": [
-            ("Arizona", teams_and_wins.get("Arizona", 0), 20),
-            ("Jacksonville State", teams_and_wins.get("Jacksonville State", 0), 0.75),
-            ("Kennesaw State", teams_and_wins.get("Kennesaw State", 0), 1.5),
-            ("UC Santa Barbara", teams_and_wins.get("UC Santa Barbara", 0), 3.5),
-            ("California Baptist", teams_and_wins.get("California Baptist", 0), 7.5),
-            ("Marshall", teams_and_wins.get("Marshall", 0), 3.5),
-            ("Buffalo", teams_and_wins.get("Buffalo", 0), 0.25),
-            ("SIU Edwardsville", teams_and_wins.get("SIU Edwardsville", 0), 5.5),
-            ("Tennessee Martin", teams_and_wins.get("Tennessee-Martin", 0), 5.5),
-            ("Fairfield", teams_and_wins.get("Fairfield", 0), 0.25),
-        ],
-
-        # Owner 2 — E-3
-        "Owner 2": [
-            ("Alabama", teams_and_wins.get("Alabama", 0), 9),
-            ("Georgia", teams_and_wins.get("Georgia", 0), 8.5),
-            ("Cincinnati", teams_and_wins.get("Cincinnati", 0), 4),
-            ("Colorado", teams_and_wins.get("Colorado", 0), 1),
-            ("Kansas", teams_and_wins.get("Kansas", 0), 9),
-            ("Butler", teams_and_wins.get("Butler", 0), 4.5),
-            ("NC State", teams_and_wins.get("NC State", 0), 8),
-            ("Colorado State", teams_and_wins.get("Colorado State", 0), 5),
-            ("Temple", teams_and_wins.get("Temple", 0), 0.5),
-            ("Bowling Green", teams_and_wins.get("Bowling Green", 0), 0.5),
-        ],
-
-        # Owner 3 — MT Beers
-        "Owner 3": [
-            ("Arkansas", teams_and_wins.get("Arkansas", 0), 7),
-            ("Texas Tech", teams_and_wins.get("Texas Tech", 0), 9),
-            ("Louisville", teams_and_wins.get("Louisville", 0), 13),
-            ("Grand Canyon", teams_and_wins.get("Grand Canyon", 0), 3),
-            ("UAB", teams_and_wins.get("UAB", 0), 6),
-            ("Belmont", teams_and_wins.get("Belmont", 0), 6),
-            ("Indiana State", teams_and_wins.get("Indiana State", 0), 0.25),
-            ("Middle Tennessee", teams_and_wins.get("Middle Tennessee", 0), 2),
-            ("Furman", teams_and_wins.get("Furman", 0), 2),
-            ("Jacksonville", teams_and_wins.get("Jacksonville", 0), 0.25),
-        ],
-
-        # Owner 4 — Mark Bears
-        "Owner 4": [
-            ("Vanderbilt", teams_and_wins.get("Vanderbilt", 0), 8),
-            ("Michigan", teams_and_wins.get("Michigan", 0), 14),
-            ("Northwestern", teams_and_wins.get("Northwestern", 0), 3),
-            ("Rutgers", teams_and_wins.get("Rutgers", 0), 0.25),
-            ("Providence", teams_and_wins.get("Providence", 0), 2),
-            ("Virginia Tech", teams_and_wins.get("Virginia Tech", 0), 2),
-            ("Davidson", teams_and_wins.get("Davidson", 0), 2),
-            ("George Mason", teams_and_wins.get("George Mason", 0), 8),
-            ("Wichita State", teams_and_wins.get("Wichita State", 0), 6),
-            ("Seattle", teams_and_wins.get("Seattle", 0), 2),
-        ],
-
-        # Owner 5 — Rick-Dan
-        "Owner 5": [
-            ("Quinnipiac", teams_and_wins.get("Quinnipiac", 0), 8.5),
-            ("Milwaukee", teams_and_wins.get("Milwaukee", 0), 0.25),
-            ("McNeese State", teams_and_wins.get("McNeese State", 0), 10),
-            ("UNC Asheville", teams_and_wins.get("UNC Asheville", 0), 0.5),
-            ("James Madison", teams_and_wins.get("James Madison", 0), 2),
-            ("Drake", teams_and_wins.get("Drake", 0), 0.25),
-            ("UNLV", teams_and_wins.get("Nevada-Las Vegas", 0), 0.5),
-            ("St. John's (NY)", teams_and_wins.get("St. John's (NY)", 0), 12.5),
-            ("Nebraska", teams_and_wins.get("Nebraska", 0), 7),
-            ("San Diego State", teams_and_wins.get("San Diego State", 0), 8.5),
-        ],
-
-        # Owner 6 — Leonard
-        "Owner 6": [
-            ("Florida", teams_and_wins.get("Florida", 0), 12),
-            ("Oregon", teams_and_wins.get("Oregon", 0), 2),
-            ("Purdue", teams_and_wins.get("Purdue", 0), 20),
-            ("Kansas State", teams_and_wins.get("Kansas State", 0), 3.5),
-            ("Marquette", teams_and_wins.get("Marquette", 0), 3.5),
-            ("Notre Dame", teams_and_wins.get("Notre Dame", 0), 2),
-            ("Nevada", teams_and_wins.get("Nevada", 0), 0.25),
-            ("Duquesne", teams_and_wins.get("Duquesne", 0), 1),
-            ("St. Joseph's", teams_and_wins.get("Saint Joseph's", 0), 0.25),
-            ("Tulane", teams_and_wins.get("Tulane", 0), 3.5),
-        ],
-
-        # Owner 7 — John H
-        "Owner 7": [
-            ("Auburn", teams_and_wins.get("Auburn", 0), 3),
-            ("Murray State", teams_and_wins.get("Murray State", 0), 4),
-            ("Utah Valley", teams_and_wins.get("Utah Valley", 0), 5),
-            ("UNC Wilmington", teams_and_wins.get("UNC Wilmington", 0), 8),
-            ("Kent State", teams_and_wins.get("Kent State", 0), 5.5),
-            ("High Point", teams_and_wins.get("High Point", 0), 14),
-            ("Southeast Missouri State", teams_and_wins.get("Southeast Missouri State", 0), 0.25),
-            ("Central Connecticut State", teams_and_wins.get("Central Connecticut State", 0), 4.5),
-            ("LIU Brooklyn", teams_and_wins.get("Long Island University", 0), 4.5),
-            ("Tarleton State", teams_and_wins.get("Tarleton State", 0), 1.25),
-        ],
-
-        # Owner 8 — JJ Stevens
-        "Owner 8": [
-            ("Kentucky", teams_and_wins.get("Kentucky", 0), 9),
-            ("West Virginia", teams_and_wins.get("West Virginia", 0), 0.25),
-            ("Georgetown", teams_and_wins.get("Georgetown", 0), 4.5),
-            ("Miami (FL)", teams_and_wins.get("Miami (FL)", 0), 5.5),
-            ("George Washington", teams_and_wins.get("George Washington", 0), 8),
-            ("South Florida", teams_and_wins.get("South Florida", 0), 4),
-            ("USC", teams_and_wins.get("Southern California", 0), 2),
-            ("Columbia", teams_and_wins.get("Columbia", 0), 1.5),
-            ("Hawaii", teams_and_wins.get("Hawaii", 0), 5.5),
-            ("Portland State", teams_and_wins.get("Portland State", 0), 0.25),
-        ],
-
-        # Owner 9 — Mark-Brandon
-        "Owner 9": [
-            ("Illinois", teams_and_wins.get("Illinois", 0), 10.5),
-            ("Iowa", teams_and_wins.get("Iowa", 0), 4),
-            ("California", teams_and_wins.get("California", 0), 2),
-            ("Syracuse", teams_and_wins.get("Syracuse", 0), 4.5),
-            ("VCU", teams_and_wins.get("Virginia Commonwealth", 0), 1),
-            ("Florida Atlantic", teams_and_wins.get("Florida Atlantic", 0), 7),
-            ("East Tennessee State", teams_and_wins.get("East Tennessee State", 0), 1),
-            ("UT Arlington", teams_and_wins.get("UT Arlington", 0), 2),
-            ("Northern Colorado", teams_and_wins.get("Northern Colorado", 0), 4),
-            ("Wright State", teams_and_wins.get("Wright State", 0), 3),
-        ],
-
-        # Owner 10 — Collin-Ty
-        "Owner 10": [
-            ("LSU", teams_and_wins.get("Louisiana State", 0), 3.5),
-            ("Wisconsin", teams_and_wins.get("Wisconsin", 0), 3.5),
-            ("BYU", teams_and_wins.get("Brigham Young", 0), 10.5),
-            ("Villanova", teams_and_wins.get("Villanova", 0), 5.5),
-            ("Clemson", teams_and_wins.get("Clemson", 0), 7.5),
-            ("Virginia", teams_and_wins.get("Virginia", 0), 6.5),
-            ("St. Bonaventure", teams_and_wins.get("St. Bonaventure", 0), 3.5),
-            ("Loyola Marymount", teams_and_wins.get("Loyola Marymount", 0), 5),
-            ("Western Kentucky", teams_and_wins.get("Western Kentucky", 0), 2),
-            ("Northern Kentucky", teams_and_wins.get("Northern Kentucky", 0), 1.5),
-        ],
-
-        # Owner 11 — Jody
-        "Owner 11": [
-            ("Iowa State", teams_and_wins.get("Iowa State", 0), 14),
-            ("Duke", teams_and_wins.get("Duke", 0), 15),
-            ("Saint Louis", teams_and_wins.get("Saint Louis", 0), 8),
-            ("Illinois State", teams_and_wins.get("Illinois State", 0), 1),
-            ("UC Davis", teams_and_wins.get("UC Davis", 0), 1),
-            ("Mercer", teams_and_wins.get("Mercer", 0), 0.25),
-            ("Texas State", teams_and_wins.get("Texas State", 0), 0.25),
-            ("Miami (OH)", teams_and_wins.get("Miami (OH)", 0), 7),
-            ("Oakland", teams_and_wins.get("Oakland", 0), 0.25),
-            ("Youngstown State", teams_and_wins.get("Youngstown State", 0), 3),
-        ],
-
-        # Owner 12 — Mruz
-        "Owner 12": [
-            ("Michigan State", teams_and_wins.get("Michigan State", 0), 14),
-            ("Oklahoma State", teams_and_wins.get("Oklahoma State", 0), 6),
-            ("SMU", teams_and_wins.get("Southern Methodist", 0), 6),
-            ("Richmond", teams_and_wins.get("Richmond", 0), 1.5),
-            ("UC Irvine", teams_and_wins.get("UC Irvine", 0), 3),
-            ("Wofford", teams_and_wins.get("Wofford", 0), 0.25),
-            ("South Alabama", teams_and_wins.get("South Alabama", 0), 5),
-            ("Stephen F. Austin", teams_and_wins.get("Stephen F. Austin", 0), 8),
-            ("Siena", teams_and_wins.get("Siena", 0), 4),
-            ("College of Charleston", teams_and_wins.get("College of Charleston", 0), 0.25),
-        ],
-
-        # Owner 13 — Leb1
-        "Owner 13": [
-            ("Mississippi", teams_and_wins.get("Mississippi", 0), 2),
-            ("Texas A&M", teams_and_wins.get("Texas A&M", 0), 1.5),
-            ("Indiana", teams_and_wins.get("Indiana", 0), 7.5),
-            ("Maryland", teams_and_wins.get("Maryland", 0), 0.25),
-            ("Penn State", teams_and_wins.get("Penn State", 0), 4),
-            ("UCLA", teams_and_wins.get("UCLA", 0), 6),
-            ("Arizona State", teams_and_wins.get("Arizona State", 0), 3),
-            ("UCF", teams_and_wins.get("UCF", 0), 1.5),
-            ("Gonzaga", teams_and_wins.get("Gonzaga", 0), 26),
-            ("Northern Iowa", teams_and_wins.get("Northern Iowa", 0), 9),
-        ],
-
-        # Owner 14 — Leb2
-        "Owner 14": [
-            ("Oklahoma", teams_and_wins.get("Oklahoma", 0), 0.25),
-            ("Washington", teams_and_wins.get("Washington", 0), 0.25),
-            ("Florida State", teams_and_wins.get("Florida State", 0), 1.5),
-            ("North Carolina", teams_and_wins.get("North Carolina", 0), 11),
-            ("Rhode Island", teams_and_wins.get("Rhode Island", 0), 1.5),
-            ("North Texas", teams_and_wins.get("North Texas", 0), 7),
-            ("Oregon State", teams_and_wins.get("Oregon State", 0), 0.25),
-            ("Saint Mary's (CA)", teams_and_wins.get("Saint Mary's (CA)", 0), 10),
-            ("Bradley", teams_and_wins.get("Bradley", 0), 3),
-            ("Liberty", teams_and_wins.get("Liberty", 0), 9),
-        ],
-
-        # Owner 15 — Ody
-        "Owner 15": [
-            ("Missouri", teams_and_wins.get("Missouri", 0), 7),
-            ("Wake Forest", teams_and_wins.get("Wake Forest", 0), 4.5),
-            ("Boise State", teams_and_wins.get("Boise State", 0), 4.5),
-            ("New Mexico", teams_and_wins.get("New Mexico", 0), 4.5),
-            ("Wyoming", teams_and_wins.get("Wyoming", 0), 1),
-            ("Yale", teams_and_wins.get("Yale", 0), 3),
-            ("Akron", teams_and_wins.get("Akron", 0), 9.5),
-            ("Winthrop", teams_and_wins.get("Winthrop", 0), 5),
-            ("North Dakota State", teams_and_wins.get("North Dakota State", 0), 2),
-            ("Iona", teams_and_wins.get("Iona", 0), 6),
-        ],
-
-        # Owner 16 — Nemo
-        "Owner 16": [
-            ("Tennessee", teams_and_wins.get("Tennessee", 0), 12.5),
-            ("Baylor", teams_and_wins.get("Baylor", 0), 5.5),
-            ("Seton Hall", teams_and_wins.get("Seton Hall", 0), 4.5),
-            ("Washington State", teams_and_wins.get("Washington State", 0), 0.25),
-            ("New Mexico State", teams_and_wins.get("New Mexico State", 0), 6),
-            ("UC San Diego", teams_and_wins.get("UC San Diego", 0), 8),
-            ("Sacramento State", teams_and_wins.get("Sacramento State", 0), 0.25),
-            ("Lamar", teams_and_wins.get("Lamar", 0), 0.25),
-            ("St. Thomas (MN)", teams_and_wins.get("St. Thomas", 0), 9),
-            ("Radford", teams_and_wins.get("Radford", 0), 0.25),
-        ],
-
-        # Owner 17 — Worthy
-        "Owner 17": [
-            ("Houston", teams_and_wins.get("Houston", 0), 19),
-            ("Creighton", teams_and_wins.get("Creighton", 0), 5),
-            ("Memphis", teams_and_wins.get("Memphis", 0), 4),
-            ("Sam Houston", teams_and_wins.get("Sam Houston", 0), 0.25),
-            ("Montana State", teams_and_wins.get("Montana State", 0), 6),
-            ("Nebraska Omaha", teams_and_wins.get("Omaha", 0), 0.25),
-            ("Austin Peay", teams_and_wins.get("Austin Peay", 0), 1),
-            ("Colgate", teams_and_wins.get("Colgate", 0), 3.5),
-            ("Vermont", teams_and_wins.get("Vermont", 0), 8),
-            ("Norfolk State", teams_and_wins.get("Norfolk State", 0), 6.5),
-        ],
-
-        # Owner 18 — Booty Posse
-        "Owner 18": [
-            ("Texas", teams_and_wins.get("Texas", 0), 3.5),
-            ("Ohio State", teams_and_wins.get("Ohio State", 0), 8),
-            ("Connecticut", teams_and_wins.get("Connecticut", 0), 13.5),
-            ("Georgia Tech", teams_and_wins.get("Georgia Tech", 0), 0.5),
-            ("San Francisco", teams_and_wins.get("San Francisco", 0), 1.5),
-            ("Towson", teams_and_wins.get("Towson", 0), 4.5),
-            ("Troy", teams_and_wins.get("Troy", 0), 4.5),
-            ("Montana", teams_and_wins.get("Montana", 0), 2),
-            ("South Dakota State", teams_and_wins.get("South Dakota State", 0), 4),
-            ("Queens", teams_and_wins.get("Queens (NC)", 0), 0.25),
-        ],
-
-        # Owner 19 — JD
-        "Owner 19": [
-            ("Utah State", teams_and_wins.get("Utah State", 0), 11.5),
-            ("Dayton", teams_and_wins.get("Dayton", 0), 4.5),
-            ("Tulsa", teams_and_wins.get("Tulsa", 0), 5.5),
-            ("Santa Clara", teams_and_wins.get("Santa Clara", 0), 6),
-            ("Chattanooga", teams_and_wins.get("Chattanooga", 0), 2),
-            ("William & Mary", teams_and_wins.get("William & Mary", 0), 3.5),
-            ("Marist", teams_and_wins.get("Marist", 0), 1),
-            ("Florida Gulf Coast", teams_and_wins.get("Florida Gulf Coast", 0), 3),
-            ("Navy", teams_and_wins.get("Navy", 0), 5),
-            ("Southern", teams_and_wins.get("Southern", 0), 7),
-        ],
-    }
+    owner_teams = {}
+    for owner, picks in DRAFT_PICKS.items():
+        owner_teams[owner] = []
+        for school, price, *lookup_names in picks:
+            wins = next((teams_and_wins[name] for name in lookup_names if name in teams_and_wins), None)
+            if wins is None:
+                if teams_and_wins:
+                    print(f"Could not find wins for {school} ({owner}).")
+                wins = 0
+            owner_teams[owner].append((school, wins, price))
 
     owner_totals = {
         owner: sum([team[1] for team in teams])
