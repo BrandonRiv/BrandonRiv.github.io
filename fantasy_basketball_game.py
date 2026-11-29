@@ -302,13 +302,13 @@ DRAFT_PICKS = {
         ('Illinois State', 5.0, 'Illinois State'),
         ('Florida Atlantic', 2.0, 'Florida Atlantic'),
         ('Pacific', 3.0, 'Pacific'),
-        ('Montana St', 7.0, 'Montana St'),
+        ('Montana State', 7.0, 'Montana State'),
         ('Portland State', 2.0, 'Portland State'),
         ('Tennessee Tech', 8.0, 'Tennessee Tech'),
-        ('UT Rio Grande Valley', 0.25, 'UT Rio Grande Valley', 'Texas-Rio Grande Valley', 'UTRGV'),
+        ('UT Rio Grande Valley', 0.25, 'Texas–Rio Grande Valley', 'UT Rio Grande Valley', 'Texas-Rio Grande Valley', 'UTRGV'),
     ],
     "Owner 7": [
-        ('TCU', 7.0, 'TCU'),
+        ('TCU', 7.0, 'Texas Christian', 'TCU'),
         ('Texas Tech', 10.0, 'Texas Tech'),
         ('Wake Forest', 2.0, 'Wake Forest'),
         ('Nevada', 8.0, 'Nevada'),
@@ -323,9 +323,9 @@ DRAFT_PICKS = {
         ('Houston', 18.0, 'Houston'),
         ('Creighton', 8.0, 'Creighton'),
         ('Wichita State', 10.0, 'Wichita State'),
-        ('Penn', 1.0, 'Penn'),
+        ('Penn', 1.0, 'Pennsylvania', 'Penn'),
         ('Utah Valley', 7.0, 'Utah Valley'),
-        ('Sam Houston State', 4.0, 'Sam Houston State', 'Sam Houston'),
+        ('Sam Houston State', 4.0, 'Sam Houston', 'Sam Houston State'),
         ('Green Bay', 0.25, 'Green Bay'),
         ('Nebraska Omaha', 0.25, 'Omaha', 'Nebraska Omaha'),
         ('Little Rock', 0.5, 'Little Rock', 'Arkansas-Little Rock'),
@@ -365,7 +365,7 @@ DRAFT_PICKS = {
         ('Eastern Michigan', 1.0, 'Eastern Michigan'),
         ('UNC Wilmington', 11.5, 'UNC Wilmington', 'North Carolina-Wilmington'),
         ('Eastern Washington', 1.5, 'Eastern Washington'),
-        ('McNeese State', 9.5, 'McNeese State'),
+        ('McNeese State', 9.5, 'McNeese', 'McNeese State'),
     ],
     "Owner 12": [
         ('Kansas', 16.0, 'Kansas'),
@@ -407,7 +407,7 @@ DRAFT_PICKS = {
         ('South Carolina', 1.0, 'South Carolina'),
         ('Connecticut', 13.5, 'Connecticut'),
         ('George Washington', 5.0, 'George Washington'),
-        ('Illinois-Chicago', 5.0, 'Illinois-Chicago', 'UIC', 'Illinois Chicago'),
+        ('Illinois-Chicago', 5.0, 'Illinois–Chicago', 'Illinois-Chicago', 'UIC', 'Illinois Chicago'),
         ('Tulsa', 4.0, 'Tulsa'),
         ('Troy', 0.25, 'Troy'),
         ('High Point', 15.0, 'High Point'),
@@ -436,7 +436,7 @@ DRAFT_PICKS = {
         ('Middle Tennessee', 1.0, 'Middle Tennessee'),
         ('Western Michigan', 5.0, 'Western Michigan'),
         ('College of Charleston', 7.5, 'College of Charleston', 'Charleston'),
-        ('Tennessee Martin', 4.5, 'Tennessee-Martin', 'Tennessee Martin'),
+        ('Tennessee Martin', 4.5, 'Tennessee–Martin', 'Tennessee-Martin', 'Tennessee Martin'),
         ('Charlotte', 4.0, 'Charlotte'),
     ],
     "Owner 18": [
@@ -449,7 +449,7 @@ DRAFT_PICKS = {
         ('Chattanooga', 1.0, 'Chattanooga'),
         ('Samford', 0.5, 'Samford'),
         ('Colgate', 3.0, 'Colgate'),
-        ('UMass Lowell', 6.0, 'UMass Lowell', 'Massachusetts-Lowell', 'Massachusetts Lowell'),
+        ('UMass Lowell', 6.0, 'Massachusetts–Lowell', 'UMass Lowell', 'Massachusetts-Lowell', 'Massachusetts Lowell'),
     ],
     "Owner 19": [
         ('Louisville', 6.0, 'Louisville'),
@@ -467,7 +467,7 @@ DRAFT_PICKS = {
         ('Mississippi', 7.0, 'Mississippi'),
         ('UCLA', 12.5, 'UCLA'),
         ('Boston College', 3.0, 'Boston College'),
-        ('UNLV', 4.5, 'Nevada-Las Vegas', 'UNLV'),
+        ('UNLV', 4.5, 'Nevada–Las Vegas', 'Nevada-Las Vegas', 'UNLV'),
         ('Belmont', 3.0, 'Belmont'),
         ("Saint Mary's", 10.5, "Saint Mary's"),
         ('Princeton', 0.5, 'Princeton'),
@@ -492,16 +492,22 @@ DRAFT_PICKS = {
 
 def run_fantasy_basketball_game():
     teams_and_wins = fetch_teams_and_wins()
+    if not teams_and_wins:
+        raise SystemExit("No school wins were retrieved. Standings were not updated.")
+
     owner_teams = {}
+    missing_schools = []
     for owner, picks in DRAFT_PICKS.items():
         owner_teams[owner] = []
         for school, price, *lookup_names in picks:
             wins = next((teams_and_wins[name] for name in lookup_names if name in teams_and_wins), None)
             if wins is None:
-                if teams_and_wins:
-                    print(f"Could not find wins for {school} ({owner}).")
-                wins = 0
+                missing_schools.append(f"{school} ({owner})")
+                continue
             owner_teams[owner].append((school, wins, price))
+
+    if missing_schools:
+        raise SystemExit("Standings were not updated. Missing wins for " + ", ".join(missing_schools))
 
     owner_totals = {
         owner: sum([team[1] for team in teams])
