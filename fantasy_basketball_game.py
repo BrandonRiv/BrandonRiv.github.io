@@ -213,7 +213,7 @@ OWNER_NAMES = {
     "Owner 1": "Dan + Rick",
     "Owner 2": "JJ Stevens",
     "Owner 3": "Griffin Hawk",
-    "Owner 4": "Collin + ty",
+    "Owner 4": "Collin + Ty",
     "Owner 5": "E-3",
     "Owner 6": "M- Bears",
     "Owner 7": "MT Beers",
